@@ -1,0 +1,30 @@
+:root {
+  --primary-color: #198754;   /* Green */
+  --primary-dark: #157347;
+  --light-color: #ffffff;
+  --gray-light: #f8f9fa;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+.navbar {
+  background: var(--primary-color) !important;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--light-color) !important;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: var(--gray-light) !important;
+}

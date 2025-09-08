@@ -1,1 +1,146 @@
-/* You can add global styles to this file, and also import other style files */
+/* ================== THEME COLORS ================== */
+:root {
+  --primary-color: #198754;   /* Bootstrap green */
+  --primary-dark: #157347;    /* darker green */
+  --light-color: #ffffff;     
+  --dark-color: #1e293b;      /* dark navy gray */
+  --gray-light: #f8f9fa;      /* light gray background */
+  --border-color: #d1d5db;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ================== GLOBAL RESET ================== */
+body {
+  background: var(--light-color) !important;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: var(--dark-color);
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove Bootstrap default grays */
+.container, .container-fluid {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ================== NAVBAR ================== */
+.navbar {
+  background: var(--primary-color) !important;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--light-color) !important;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: var(--gray-light) !important;
+}
+
+/* ================== BUTTONS ================== */
+.btn-primary {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark) !important;
+}
+
+.btn-success {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-radius: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  font-weight: 500;
+}
+
+.btn-success:hover {
+  background: var(--primary-dark) !important;
+}
+
+.btn-secondary {
+  background: #6c757d !important;
+  border: none !important;
+  border-radius: 0.5rem;
+}
+
+/* ================== TABLE ================== */
+.table {
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.table-dark th {
+  background: var(--dark-color) !important;
+  color: var(--light-color) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background: var(--gray-light) !important;
+}
+
+/* ================== FORM CARD ================== */
+.card {
+  border: 1px solid var(--border-color) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+.card-header {
+  background: var(--dark-color) !important;
+  color: var(--light-color) !important;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.form-label {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.form-control {
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.75rem;
+}
+
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+}

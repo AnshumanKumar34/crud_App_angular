@@ -1,0 +1,40 @@
+<div class="container mt-4">
+
+  <!-- Show Add Button only when form is NOT visible -->
+  <button *ngIf="!showAddForm" class="btn btn-primary" (click)="addStudent()">
+    Add Student
+  </button>
+
+  <!-- Student form -->
+  <app-student-form
+    *ngIf="showAddForm"
+    [student]="editingStudent || newStudent"
+    (save)="handleSave($event)"
+    (cancelForm)="handleCancel()">
+  </app-student-form>
+
+  <!-- Student table only when form is NOT visible -->
+  <table *ngIf="!showAddForm" class="table table-bordered table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.name }}</td>
+        <td>{{ s.age }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning" (click)="editStudent(s)">Update</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteStudent(s.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

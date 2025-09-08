@@ -1,0 +1,62 @@
+<div class="card mt-3">
+  <div class="card-header">
+    {{ student?.id ? 'Update Student' : 'Add Student' }}
+  </div>
+  <div class="card-body">
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" formControlName="name">
+        <div *ngIf="studentForm.get('name')?.touched && studentForm.get('name')?.invalid" class="text-danger">
+          <div *ngIf="studentForm.get('name')?.errors?.['required']">Name is required.</div>
+          <div *ngIf="studentForm.get('name')?.errors?.['pattern']">
+            Name must start with a capital letter and contain no numbers (e.g., John Doe).
+          </div>
+        </div>
+      </div>
+
+      <!-- Age -->
+      <div class="mb-3">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-control" formControlName="age">
+        <div *ngIf="studentForm.get('age')?.touched && studentForm.get('age')?.invalid" class="text-danger">
+          <div *ngIf="studentForm.get('age')?.errors?.['required']">Age is required.</div>
+          <div *ngIf="studentForm.get('age')?.errors?.['min']">Age must be a positive number.</div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" formControlName="email">
+        <div *ngIf="studentForm.get('email')?.touched && studentForm.get('email')?.invalid" class="text-danger">
+          <div *ngIf="studentForm.get('email')?.errors?.['required']">Email is required.</div>
+          <div *ngIf="studentForm.get('email')?.errors?.['pattern']">
+            Enter a valid Gmail address (e.g., example@gmail.com).
+          </div>
+        </div>
+      </div>
+
+      <!-- Course -->
+      <div class="mb-3">
+        <label class="form-label">Course</label>
+        <select class="form-control" formControlName="course">
+          <option *ngFor="let c of courses" [value]="c">{{ c }}</option>
+        </select>
+        <div *ngIf="studentForm.get('course')?.touched && studentForm.get('course')?.invalid" class="text-danger">
+          Course is required.
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="button-row">
+        <button type="submit" class="btn btn-success" [disabled]="studentForm.invalid">
+          {{ student?.id ? 'Update' : 'Add' }}
+        </button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
